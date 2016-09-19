@@ -12,6 +12,7 @@ Creating a reddit instance
 
 Getting a subreddit
 
+```csharp
     var subreddit = reddit.GetSubreddit("/r/example");
     Debug.WriteLine("Name: " + subreddit.Name);
     Debug.WriteLine("Description: " + subreddit.Description);
@@ -23,7 +24,7 @@ Getting a subreddit
     {
         Debug.WriteLine(mod.Name);
     }
-
+```
 
 
 
