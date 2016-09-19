@@ -1,7 +1,7 @@
 Welcome to the RedditSharp wiki!
 
 
-##Examples
+#Examples
 
 ###Creating a reddit instance
 
