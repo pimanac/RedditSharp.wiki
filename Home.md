@@ -29,7 +29,6 @@ subreddit.Subscribe();
 
 ```
 
-Important note: Make sure you use .Take(int) when working with pagable content. For example, don't do this:
 
 ## working with Posts
 
@@ -37,9 +36,7 @@ Important note: Make sure you use .Take(int) when working with pagable content. 
 ```csharp
 
 // get the first 10 items out of HOT
-var hot = subreddit.Hot.Take(10);
-
-foreach (var post in hot)
+foreach (var post in subreddit.Hot.Take(10))
 {
     Debug.WriteLine("Author " + post.Author);
     Debug.WriteLine("Domain" + post.Domain);
@@ -52,6 +49,26 @@ foreach (var post in hot)
 }
 
 ```
+
+*Important note:* Make sure you use .Take(int) when working with pagable content. For example, don't do this:
+
+```csharp
+var all = reddit.RSlashAll;
+foreach (var post in all) // BAD
+{
+    // This will cause you to page through everything that has ever been posted on Reddit
+}
+```
+
+Better:
+```csharp
+var all = reddit.RSlashAll;
+foreach (var post in all.Take(100)) // BETTER
+{
+    // This will cause you to only page through the first 100 items
+}
+```
+
 ###Submitting a post
 
 ```csharp
