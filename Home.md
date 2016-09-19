@@ -50,5 +50,20 @@ foreach (var post in hot)
 }
 
 ```
-###Moderator tools
+###Submitting a post
+
+```csharp
+
+var post = new Post("My title 1","http://www.example.com");
+
+Debug.WriteLine("Title: " + post.Title);
+Debig.WriteLine("Id: " + post.Id);
+
+var self = sub.SubmitTextPost("My title 2","This is a text post");
+
+Debug.WriteLine("Title: " + self .Title);
+Debig.WriteLine("Id: " + self .Id);
+
+
+```
 
