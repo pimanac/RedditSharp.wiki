@@ -3,7 +3,7 @@ Welcome to the RedditSharp wiki!
 
 ##Examples
 
-Creating a reddit instance
+###Creating a reddit instance
 
 ```csharp
 var webAgent = new BotWebAgent("BotUsername", "BotPass", "ClientID", "ClientSecret", "RedirectUri");
@@ -24,10 +24,31 @@ foreach (var mod in subreddit.Moderators)
 {
     Debug.WriteLine(mod.Name);
 }
+
+subreddit.Subscribe();
+
 ```
 
+## working with Posts
 
+###Getting Posts
+```csharp
 
+// get the first 10 items out of HOT
+var hot = subreddit.Hot.Take(10);
+
+foreach (var post in hot)
+{
+    Debug.WriteLine("Author " + post.Author);
+    Debug.WriteLine("Domain" + post.Domain);
+    Debug.WriteLine("Url" + post.ShortLink);
+
+    if (post.Title == "What is my karma?")
+    {
+        var comment = post.Comment(string.Format("You have {0} link karma!", post.Author.LinkKarma));
+    }
+}
+
+```
 ###Moderator tools
 
-    
