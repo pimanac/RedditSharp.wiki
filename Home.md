@@ -83,3 +83,47 @@ Debug.WriteLine("Title: " + self .Title);
 Debug.WriteLine("Id: " + self .Id);
 ```
 
+## Moderator tools
+
+### working with the modqueue
+```csharp
+var max = 1000;
+var queue = subreddit.ModQueue.Take(max).ToList();
+
+// moderating comments
+var comments = queue.Select(x => x.Kind == "t1").ToList();
+foreach (var comment in comments)
+{
+    if (comment.Body.Contains("foo"))
+    {
+        comment.Remove();
+        var reply = comment.Reply("bar");
+        reply.Distinguish(DistinguishType.Moderator);
+    }    
+}
+
+// moderating posts
+var posts = queue.Select(x => x.Kind == "t3").ToList();
+foreach (var post in posts)
+{
+    switch (post.Domain)
+    {
+        case "reddit.com":
+            post.Remove();
+            var reply = post.Comment("No x-posts");
+            reply.Distinguish(DistinguishType.Moderator);
+            break;
+        case "example.com":
+            post.Approve();
+            post.SetFlair("Flair Text","flair-css-class");
+            break;
+        case "example2.com":
+            if (post.Author.IsModerator)
+                post.Approve();
+            else
+                post.Remove();
+            break;
+    }
+}
+
+```
