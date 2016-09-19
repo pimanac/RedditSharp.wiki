@@ -50,7 +50,7 @@ foreach (var post in subreddit.Hot.Take(10))
 
 ```
 
-*Important note:* Make sure you use .Take(int) when working with pagable content. For example, don't do this:
+**Important note:** Make sure you use .Take(int) when working with pagable content. For example, don't do this:
 
 ```csharp
 var all = reddit.RSlashAll;
