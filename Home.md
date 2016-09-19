@@ -65,7 +65,7 @@ Better:
 var all = reddit.RSlashAll;
 foreach (var post in all.Take(100)) // BETTER
 {
-    // This will cause you to only page through the first 100 items
+    // This will cause you to only page through the first 100 items on r/all
 }
 ```
 
