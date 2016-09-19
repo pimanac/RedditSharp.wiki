@@ -53,17 +53,14 @@ foreach (var post in hot)
 ###Submitting a post
 
 ```csharp
-
-var post = new Post("My title 1","http://www.example.com");
+var post = subreddit.SubmitPost("My title 1","http://www.example.com");
 
 Debug.WriteLine("Title: " + post.Title);
-Debig.WriteLine("Id: " + post.Id);
+Debug.WriteLine("Id: " + post.Id);
 
-var self = sub.SubmitTextPost("My title 2","This is a text post");
+var self = subreddit.SubmitTextPost("My title 2","This is a text post");
 
 Debug.WriteLine("Title: " + self .Title);
-Debig.WriteLine("Id: " + self .Id);
-
-
+Debug.WriteLine("Id: " + self .Id);
 ```
 
