@@ -6,8 +6,8 @@ Welcome to the RedditSharp wiki!
 Creating a reddit instance
 
 ```csharp
-    var webAgent = new BotWebAgent("BotUsername", "BotPass", "ClientID", "ClientSecret", "RedirectUri");
-    var reddit = new Reddit(webAgent);
+var webAgent = new BotWebAgent("BotUsername", "BotPass", "ClientID", "ClientSecret", "RedirectUri");
+var reddit = new Reddit(webAgent);
 ```
 
 Getting a subreddit
