@@ -29,6 +29,8 @@ subreddit.Subscribe();
 
 ```
 
+Important note: Make sure you use .Take(int) when working with pagable content. For example, don't do this:
+
 ## working with Posts
 
 ###Getting Posts
