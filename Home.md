@@ -123,7 +123,10 @@ foreach (var post in posts)
             else
                 post.Remove();
             break;
+         default:
+            post.Approve();
     }
 }
+
 
 ```
