@@ -10,7 +10,7 @@ var webAgent = new BotWebAgent("BotUsername", "BotPass", "ClientID", "ClientSecr
 var reddit = new Reddit(webAgent);
 ```
 
-Getting a subreddit
+###Getting a subreddit
 
 ```csharp
 var subreddit = reddit.GetSubreddit("/r/example");
@@ -28,6 +28,6 @@ foreach (var mod in subreddit.Moderators)
 
 
 
-Moderator tools
+###Moderator tools
 
     
